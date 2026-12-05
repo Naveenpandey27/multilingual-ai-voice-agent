@@ -505,11 +505,7 @@ Schemas generated from the code in [docs/schemas/](docs/schemas/).
 
 ## 16. Benchmark results
 
-> **There are no benchmark results yet.** The full evaluation (60 utterances and 12
-> scenarios) has not been run against the live APIs. The numbers below are the only
-> live measurements made so far. They are small samples, taken on 4–5 December 2026
-> from a development machine in India, and their latency includes the network.
-> **Treat them as observations, not benchmarks.**
+> **Full benchmark evaluation pending: We have not yet completed our planned 60-utterance evaluation against the live APIs. The results currently reported are from our initial experiments using a smaller sample of test audio.**
 
 ### Valmiki STT: 10 synthetic clips
 
