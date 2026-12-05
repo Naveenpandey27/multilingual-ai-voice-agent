@@ -592,8 +592,7 @@ API tokens in the sidebar or developer tools.
 - **No language from Valmiki.** The language is detected from the transcript. Hinglish
   written entirely in Devanagari is classified as Hindi, and Valmiki's script for
   Hinglish varies (Devanagari, and once Urdu).
-- **Live testing covers WAV only.** The other formats rely on the documentation and the
-  WAV-conversion fallback.
+- **Audio format handling needs further validation.** During testing, five non-WAV audio uploads were rejected by the live API. The application currently handles WAV uploads successfully. A fallback mechanism for converting unsupported audio formats to WAV has been implemented and tested against a stub server, but it has not yet been validated with the live Sonex API. Direct MP3 support and the required API input formats need further verification.
 - **One shared token, no user accounts.** Anyone with the token can read every
   conversation. This is fine for a personal or demo deployment, but not for a
   multi-user service. See [docs/production-readiness.md](docs/production-readiness.md).
