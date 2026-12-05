@@ -1,0 +1,10 @@
+# Everything for local development: backend, frontend, evaluation and tests.
+-r requirements/backend.txt
+-r frontend/requirements.txt
+
+# --- Evaluation reports ---
+matplotlib>=3.8
+
+# --- Testing ---
+pytest>=8.3
+pytest-asyncio>=0.24

@@ -1,0 +1,51 @@
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+build/
+dist/
+
+# Tooling
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+.streamlit/secrets.toml
+
+# Local data
+data/*
+!data/.gitkeep
+*.db
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Personal voice recordings for evaluation (personal data: never commit by default)
+evaluation/audio/*
+!evaluation/audio/README.md
+
+# Audio anywhere in the repo: recordings may contain voices and personal information.
+# Generated speech, uploads and evaluation clips are produced locally, never committed.
+*.wav
+*.mp3
+*.m4a
+*.aac
+*.flac
+*.ogg
+*.opus
+*.webm
+
+# Logs and local outputs
+*.log
+*.jsonl

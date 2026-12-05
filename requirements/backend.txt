@@ -1,0 +1,11 @@
+# FastAPI backend (also what the backend Docker image installs).
+fastapi>=0.115,<1.0
+uvicorn[standard]>=0.32
+python-multipart>=0.0.18
+httpx>=0.28,<1.0
+pydantic>=2.9,<3.0
+pydantic-settings>=2.6,<3.0
+python-dotenv>=1.0
+jiwer>=3.0
+# Decodes MP3/M4A/OGG/WebM/AAC to WAV when Valmiki cannot read the original (bundles FFmpeg).
+av>=14
