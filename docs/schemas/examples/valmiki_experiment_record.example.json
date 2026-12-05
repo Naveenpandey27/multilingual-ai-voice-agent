@@ -1,0 +1,52 @@
+{
+  "record_id": "9cdc232aa82f40eda78c8149fad88af8",
+  "created_at": "2026-12-04T16:33:06.391669Z",
+  "experiment": "sample-run",
+  "status": "ok",
+  "category": "hindi",
+  "tags": [
+    "gender:female",
+    "synthetic",
+    "voice:Anchal"
+  ],
+  "notes": "Synthetic (Sonex Panini TTS)",
+  "audio": {
+    "filename": "hindi_01.wav",
+    "format": "wav",
+    "size_bytes": 104044,
+    "sha256": "fab8e20acd4349c139f88e2c1290ba7bb3cf41cb4d5dd67f40166f4ffbe7e957",
+    "local_duration_seconds": 3.25
+  },
+  "reference_text": "कल सुबह दस बजे मुझे बैंक को फ़ोन करने की याद दिलाना।",
+  "transcription": {
+    "text": "कल सुबह 10 बजे मुझे बैंक को फोन करने की याद दिलाना है।",
+    "speech_detected": true,
+    "model": "valmiki",
+    "provider": "sonex-valmiki",
+    "request_id": "c4fa49c2-bb37-4580-9c98-dc3df22e703a",
+    "duration_seconds": 3.25,
+    "seconds_billed": 3.25,
+    "provider_metadata": {}
+  },
+  "language": {
+    "detected": "hi",
+    "confidence": 1.0,
+    "source": "heuristic",
+    "provider_language": null,
+    "expected": "hi",
+    "matches_expected": true,
+    "devanagari_ratio": 1.0,
+    "romanized_hindi_ratio": 0.0
+  },
+  "accuracy": {
+    "wer": 0.25,
+    "cer": 0.1176
+  },
+  "latency": {
+    "api_ms": 3052.0,
+    "total_ms": 3052.0,
+    "attempts": 1,
+    "real_time_factor": 0.939
+  },
+  "error": null
+}

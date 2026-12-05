@@ -1,0 +1,68 @@
+{
+  "record_id": "dec78208f9b94d78843c24f6ca89cdf3",
+  "request_id": "8533fb644f5046c9bebac45ff6e36255",
+  "conversation_id": "ef575712bb7f4bd088b6d647cc88bb51",
+  "created_at": "2026-12-04T18:04:40.138199Z",
+  "source": "voice",
+  "status": "completed",
+  "processing": "upload_and_wait",
+  "stages": {
+    "validation": {
+      "status": "ok",
+      "latency_ms": 1.1,
+      "provider_latency_ms": null,
+      "attempts": null
+    },
+    "transcription": {
+      "status": "ok",
+      "latency_ms": 3850.2,
+      "provider_latency_ms": 3832.4,
+      "attempts": 1
+    },
+    "llm": {
+      "status": "ok",
+      "latency_ms": 1518.6,
+      "provider_latency_ms": 1514.8,
+      "attempts": null
+    },
+    "tts": {
+      "status": "ok",
+      "latency_ms": 755.3,
+      "provider_latency_ms": 737.4,
+      "attempts": 1
+    }
+  },
+  "total_ms": 6126.4,
+  "language": {
+    "utterance": "hi",
+    "reply": "hi",
+    "source": "detected",
+    "script": "devanagari",
+    "provider_reported": null,
+    "reply_consistent": true,
+    "notes": []
+  },
+  "input_audio_seconds": 6.36,
+  "output_audio_seconds": null,
+  "transcript_chars": 73,
+  "reply_chars": 125,
+  "usage": {
+    "stt_seconds_billed": 6.36,
+    "llm_prompt_tokens": 331,
+    "llm_completion_tokens": 33,
+    "llm_total_tokens": 364,
+    "tts_chars_billed": 125
+  },
+  "providers": {
+    "stt": "sonex-valmiki",
+    "stt_model": "valmiki",
+    "stt_request_id": "b88a8d4f-07a2-40f2-a026-8cf3ab4c80d0",
+    "llm": "Sonex Vyas",
+    "llm_model": "vyas",
+    "llm_request_id": "2fc5f667450244ac936ec2bfdc4dc956",
+    "tts": "sonex-panini",
+    "tts_voice_id": "lkwlapu6ab",
+    "tts_request_id": "cafe485f-2623-4d9d-b888-8207a439ab2b"
+  },
+  "errors": []
+}

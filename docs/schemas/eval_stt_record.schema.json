@@ -1,0 +1,375 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$comment": "Generated from app.evaluation.runner.SttRecord by scripts/export_schemas.py. Written to: data/eval/runs/<run_id>/stt.jsonl",
+  "$defs": {
+    "Alignment": {
+      "properties": {
+        "hits": {
+          "title": "Hits",
+          "type": "integer"
+        },
+        "substitutions": {
+          "title": "Substitutions",
+          "type": "integer"
+        },
+        "deletions": {
+          "title": "Deletions",
+          "type": "integer"
+        },
+        "insertions": {
+          "title": "Insertions",
+          "type": "integer"
+        },
+        "substituted_pairs": {
+          "items": {
+            "maxItems": 2,
+            "minItems": 2,
+            "prefixItems": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "type": "array"
+          },
+          "title": "Substituted Pairs",
+          "type": "array"
+        }
+      },
+      "required": [
+        "hits",
+        "substitutions",
+        "deletions",
+        "insertions"
+      ],
+      "title": "Alignment",
+      "type": "object"
+    },
+    "ErrorInfo": {
+      "properties": {
+        "code": {
+          "title": "Code",
+          "type": "string"
+        },
+        "message": {
+          "title": "Message",
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "message"
+      ],
+      "title": "ErrorInfo",
+      "type": "object"
+    },
+    "TranscriptScore": {
+      "properties": {
+        "reference_field": {
+          "description": "'reference' or 'reference_native'",
+          "title": "Reference Field",
+          "type": "string"
+        },
+        "reference_script": {
+          "enum": [
+            "latin",
+            "devanagari",
+            "mixed",
+            "perso_arabic",
+            "other",
+            "none"
+          ],
+          "title": "Reference Script",
+          "type": "string"
+        },
+        "hypothesis_script": {
+          "enum": [
+            "latin",
+            "devanagari",
+            "mixed",
+            "perso_arabic",
+            "other",
+            "none"
+          ],
+          "title": "Hypothesis Script",
+          "type": "string"
+        },
+        "script_match": {
+          "title": "Script Match",
+          "type": "boolean"
+        },
+        "wer": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "description": "Word error rate per normalization level",
+          "title": "Wer",
+          "type": "object"
+        },
+        "cer": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "description": "Character error rate per normalization level",
+          "title": "Cer",
+          "type": "object"
+        },
+        "alignment": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Alignment"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Word alignment at the standard level"
+        },
+        "error_tags": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Error Tags",
+          "type": "array"
+        }
+      },
+      "required": [
+        "reference_field",
+        "reference_script",
+        "hypothesis_script",
+        "script_match",
+        "wer",
+        "cer",
+        "alignment"
+      ],
+      "title": "TranscriptScore",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "run_id": {
+      "title": "Run Id",
+      "type": "string"
+    },
+    "sample_id": {
+      "title": "Sample Id",
+      "type": "string"
+    },
+    "language": {
+      "title": "Language",
+      "type": "string"
+    },
+    "category": {
+      "title": "Category",
+      "type": "string"
+    },
+    "features": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Features",
+      "type": "array"
+    },
+    "length_bucket": {
+      "title": "Length Bucket",
+      "type": "string"
+    },
+    "audio_kind": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Audio Kind"
+    },
+    "audio_voice": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Audio Voice"
+    },
+    "audio_seconds": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Audio Seconds"
+    },
+    "reference_status": {
+      "title": "Reference Status",
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "ok",
+        "error"
+      ],
+      "title": "Status",
+      "type": "string"
+    },
+    "prediction": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Prediction"
+    },
+    "detected_language": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Detected Language"
+    },
+    "score": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/TranscriptScore"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "latency_ms": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Latency Ms"
+    },
+    "total_latency_ms": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Total Latency Ms"
+    },
+    "attempts": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Attempts"
+    },
+    "seconds_billed": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Seconds Billed"
+    },
+    "provider": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Provider"
+    },
+    "model": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Model"
+    },
+    "request_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Request Id"
+    },
+    "error": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ErrorInfo"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "created_at": {
+      "format": "date-time",
+      "title": "Created At",
+      "type": "string"
+    }
+  },
+  "required": [
+    "run_id",
+    "sample_id",
+    "language",
+    "category",
+    "features",
+    "length_bucket",
+    "audio_kind",
+    "reference_status",
+    "status"
+  ],
+  "title": "SttRecord",
+  "type": "object"
+}

@@ -1,0 +1,428 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$comment": "Generated from app.evaluation.experiments.SttExperimentRecord by scripts/export_schemas.py. Written to: STT_EXPERIMENT_LOG_PATH (default data/experiments/valmiki_stt.jsonl)",
+  "$defs": {
+    "AccuracyInfo": {
+      "properties": {
+        "wer": {
+          "description": "Word error rate against reference_text (0 = perfect).",
+          "title": "Wer",
+          "type": "number"
+        },
+        "cer": {
+          "description": "Character error rate; more robust for Hindi/Hinglish.",
+          "title": "Cer",
+          "type": "number"
+        }
+      },
+      "required": [
+        "wer",
+        "cer"
+      ],
+      "title": "AccuracyInfo",
+      "type": "object"
+    },
+    "AudioInfo": {
+      "properties": {
+        "filename": {
+          "title": "Filename",
+          "type": "string"
+        },
+        "format": {
+          "title": "Format",
+          "type": "string"
+        },
+        "size_bytes": {
+          "title": "Size Bytes",
+          "type": "integer"
+        },
+        "sha256": {
+          "description": "Fingerprint for de-duplication; the audio is not stored.",
+          "title": "Sha256",
+          "type": "string"
+        },
+        "local_duration_seconds": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Parsed from the WAV header when available.",
+          "title": "Local Duration Seconds"
+        }
+      },
+      "required": [
+        "filename",
+        "format",
+        "size_bytes",
+        "sha256"
+      ],
+      "title": "AudioInfo",
+      "type": "object"
+    },
+    "ErrorInfo": {
+      "properties": {
+        "code": {
+          "title": "Code",
+          "type": "string"
+        },
+        "message": {
+          "title": "Message",
+          "type": "string"
+        },
+        "upstream_status": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Upstream Status"
+        }
+      },
+      "required": [
+        "code",
+        "message"
+      ],
+      "title": "ErrorInfo",
+      "type": "object"
+    },
+    "LanguageInfo": {
+      "properties": {
+        "detected": {
+          "description": "hi, en, hinglish or unknown",
+          "title": "Detected",
+          "type": "string"
+        },
+        "confidence": {
+          "title": "Confidence",
+          "type": "number"
+        },
+        "source": {
+          "description": "'heuristic' = our script/lexicon detector; Valmiki returns no language.",
+          "enum": [
+            "provider",
+            "heuristic"
+          ],
+          "title": "Source",
+          "type": "string"
+        },
+        "provider_language": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Provider Language"
+        },
+        "expected": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Expected"
+        },
+        "matches_expected": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Matches Expected"
+        },
+        "devanagari_ratio": {
+          "title": "Devanagari Ratio",
+          "type": "number"
+        },
+        "romanized_hindi_ratio": {
+          "title": "Romanized Hindi Ratio",
+          "type": "number"
+        }
+      },
+      "required": [
+        "detected",
+        "confidence",
+        "source",
+        "devanagari_ratio",
+        "romanized_hindi_ratio"
+      ],
+      "title": "LanguageInfo",
+      "type": "object"
+    },
+    "LatencyInfo": {
+      "properties": {
+        "api_ms": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Round-trip of the successful Valmiki call.",
+          "title": "Api Ms"
+        },
+        "total_ms": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Including failed attempts and retry backoff.",
+          "title": "Total Ms"
+        },
+        "attempts": {
+          "title": "Attempts",
+          "type": "integer"
+        },
+        "real_time_factor": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "api_ms / audio duration; < 1 is faster than real time.",
+          "title": "Real Time Factor"
+        }
+      },
+      "required": [
+        "api_ms",
+        "total_ms",
+        "attempts"
+      ],
+      "title": "LatencyInfo",
+      "type": "object"
+    },
+    "TestCategory": {
+      "description": "What a recording is meant to exercise. Use ``tags`` for secondary traits.",
+      "enum": [
+        "english",
+        "hindi",
+        "hinglish",
+        "code_switching",
+        "short",
+        "long",
+        "noisy",
+        "accent",
+        "speed",
+        "other"
+      ],
+      "title": "TestCategory",
+      "type": "string"
+    },
+    "TranscriptionInfo": {
+      "properties": {
+        "text": {
+          "title": "Text",
+          "type": "string"
+        },
+        "speech_detected": {
+          "title": "Speech Detected",
+          "type": "boolean"
+        },
+        "model": {
+          "title": "Model",
+          "type": "string"
+        },
+        "provider": {
+          "title": "Provider",
+          "type": "string"
+        },
+        "request_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Request Id"
+        },
+        "duration_seconds": {
+          "title": "Duration Seconds",
+          "type": "number"
+        },
+        "seconds_billed": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Seconds Billed"
+        },
+        "provider_metadata": {
+          "additionalProperties": true,
+          "title": "Provider Metadata",
+          "type": "object"
+        }
+      },
+      "required": [
+        "text",
+        "speech_detected",
+        "model",
+        "provider",
+        "duration_seconds"
+      ],
+      "title": "TranscriptionInfo",
+      "type": "object"
+    }
+  },
+  "description": "One transcription attempt and everything needed to evaluate it.",
+  "properties": {
+    "record_id": {
+      "title": "Record Id",
+      "type": "string"
+    },
+    "created_at": {
+      "format": "date-time",
+      "title": "Created At",
+      "type": "string"
+    },
+    "experiment": {
+      "title": "Experiment",
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "ok",
+        "error"
+      ],
+      "title": "Status",
+      "type": "string"
+    },
+    "category": {
+      "$ref": "#/$defs/TestCategory"
+    },
+    "tags": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Tags",
+      "type": "array"
+    },
+    "notes": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Notes"
+    },
+    "audio": {
+      "$ref": "#/$defs/AudioInfo"
+    },
+    "reference_text": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Reference Text"
+    },
+    "transcription": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/TranscriptionInfo"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "language": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/LanguageInfo"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "accuracy": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/AccuracyInfo"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "latency": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/LatencyInfo"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "error": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ErrorInfo"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    }
+  },
+  "required": [
+    "experiment",
+    "status",
+    "category",
+    "audio"
+  ],
+  "title": "SttExperimentRecord",
+  "type": "object"
+}
