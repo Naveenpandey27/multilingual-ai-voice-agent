@@ -1,0 +1,14 @@
+# Files never uploaded by `gcloud builds submit` / `gcloud run deploy --source`.
+.gcloudignore
+.git/
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+data/
+evaluation/audio/
+*.db
+.venv/
+venv/
+**/__pycache__/
+.pytest_cache/

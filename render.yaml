@@ -1,0 +1,38 @@
+# Render Blueprint: the FastAPI backend on Render's free web service tier.
+# Render reads this file when you choose New > Blueprint and select this repository.
+# Secrets are NOT in this file: `sync: false` makes Render ask for them when the
+# Blueprint is created, and `generateValue` creates a random token on Render.
+# Full guide: docs/deployment.md, section "Backend on Render".
+services:
+  - type: web
+    name: voice-agent-backend
+    runtime: docker
+    plan: free                 # 512 MB RAM, 0.1 CPU, one instance, sleeps after 15 min idle
+    region: singapore          # closest Render region to India; cannot be changed later
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /ready    # never calls a paid API
+    autoDeployTrigger: commit
+    envVars:
+      # --- Plain settings -------------------------------------------------------------
+      - key: ENVIRONMENT
+        value: production      # API docs off; refuses to start without API_AUTH_TOKEN
+      - key: LOG_JSON
+        value: "true"
+      - key: CONVERSATION_BACKEND
+        value: memory          # free-tier disk is wiped on restart/sleep; see docs
+      - key: LLM_PROVIDER
+        value: sonex
+      - key: MAX_CONCURRENT_TURNS
+        value: "2"             # 0.1 CPU: fewer parallel turns, each finishes sooner
+      - key: RATE_LIMIT_PER_MINUTE
+        value: "30"
+      # --- Secrets: entered in the Render dashboard, never committed -------------------
+      - key: SONEX_API_KEY
+        sync: false
+      - key: API_AUTH_TOKEN
+        generateValue: true    # copy it from the dashboard into the frontend's secrets
+      - key: GROQ_API_KEY      # optional: web search; leave empty to disable
+        sync: false
+      - key: CORS_ALLOW_ORIGINS  # optional: e.g. https://your-app.streamlit.app
+        sync: false

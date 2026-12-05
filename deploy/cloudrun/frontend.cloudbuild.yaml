@@ -1,0 +1,8 @@
+# Builds the frontend image (frontend/Dockerfile) with Cloud Build:
+#   gcloud builds submit --config deploy/cloudrun/frontend.cloudbuild.yaml \
+#       --substitutions=_IMAGE=REGION-docker.pkg.dev/PROJECT_ID/voice-agent/frontend:latest .
+steps:
+  - name: gcr.io/cloud-builders/docker
+    args: ["build", "-f", "frontend/Dockerfile", "-t", "${_IMAGE}", "."]
+images:
+  - "${_IMAGE}"

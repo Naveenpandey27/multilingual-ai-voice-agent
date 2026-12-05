@@ -1,0 +1,65 @@
+# Google Cloud Run service for the FastAPI backend.
+# Deploy (after replacing REGION and PROJECT_ID and creating the two secrets):
+#   gcloud run services replace deploy/cloudrun/backend.service.yaml --region REGION
+# Full steps: docs/deployment.md
+apiVersion: serving.knative.dev/v1
+kind: Service
+metadata:
+  name: voice-agent-backend
+spec:
+  template:
+    metadata:
+      annotations:
+        # One instance: the rate limiter and the in-memory conversation store are per
+        # process (docs/production-readiness.md H5).
+        autoscaling.knative.dev/maxScale: "1"
+        autoscaling.knative.dev/minScale: "0"
+    spec:
+      containerConcurrency: 20
+      timeoutSeconds: 300
+      containers:
+        - image: REGION-docker.pkg.dev/PROJECT_ID/voice-agent/backend:latest
+          ports:
+            - containerPort: 8080   # Cloud Run sets PORT=8080; the image listens on $PORT
+          env:
+            - name: ENVIRONMENT
+              value: production
+            - name: LOG_JSON
+              value: "true"
+            # Cloud Run's disk is temporary: keep conversations in memory (see docs).
+            - name: CONVERSATION_BACKEND
+              value: memory
+            - name: TTS_AUDIO_DIR
+              value: /tmp/voice-agent-tts
+            # Secrets come from Secret Manager, never from this file or the image.
+            - name: SONEX_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: sonex-api-key
+                  key: latest
+            - name: API_AUTH_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: voice-agent-api-token
+                  key: latest
+            # Optional web search (Groq). Create the secret first, then uncomment:
+            # - name: GROQ_API_KEY
+            #   valueFrom:
+            #     secretKeyRef:
+            #       name: groq-api-key
+            #       key: latest
+          resources:
+            limits:
+              cpu: "1"
+              memory: 512Mi   # /tmp on Cloud Run is in memory and counts against this
+          startupProbe:
+            httpGet:
+              path: /ready
+              port: 8080
+            periodSeconds: 5
+            failureThreshold: 12
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8080
+            periodSeconds: 30
