@@ -605,7 +605,7 @@ API tokens in the sidebar or developer tools.
 - **Web search** depends on Groq's `browser_search` tool, whose per-search fee is not
   published. Keyword routing can occasionally send a question to search when it is not
   needed, or miss one that is.
-- **No benchmark yet.** See [section 16](#16-benchmark-results).
+- **Full benchmark evaluation pending. Initial live experiments have been conducted, but the planned 60-utterance evaluation against the live APIs has not yet been completed.** See [section 16](#16-benchmark-results)for the results currently available..
 
 ## 19. Future improvements
 
