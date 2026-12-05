@@ -1,0 +1,21 @@
+[theme]
+base = "dark"
+primaryColor = "#8B5CF6"
+backgroundColor = "#0A0B10"
+secondaryBackgroundColor = "#151821"
+textColor = "#E7E9EE"
+font = "sans serif"
+
+[client]
+toolbarMode = "minimal"
+
+[browser]
+gatherUsageStats = false
+
+[server]
+# Uploads are forwarded to the backend, which enforces the real 10 MB audio limit.
+maxUploadSize = 11
+# The network address is set on the command line, not here, because hosting platforms
+# (Docker, Streamlit Community Cloud) need their own. Locally, always run with
+#   streamlit run frontend/streamlit_app.py --server.address localhost
+# The UI has no login of its own and every message spends API credits.

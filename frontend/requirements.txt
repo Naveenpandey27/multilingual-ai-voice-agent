@@ -1,0 +1,4 @@
+# Streamlit frontend only. No Sonex SDK, no secrets: it talks to the backend over HTTP.
+# Streamlit Community Cloud installs this file (it sits next to the entry point).
+streamlit>=1.40
+httpx>=0.28,<1.0
