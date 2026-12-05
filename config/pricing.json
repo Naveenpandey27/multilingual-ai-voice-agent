@@ -1,0 +1,24 @@
+{
+  "_doc": [
+    "Prices used to turn measured usage into an estimated cost. A null price means the price is not published where we looked; the report then shows usage units only and does not invent a cost.",
+    "Billing units are documented in the Sonex API reference (https://docs.sonexlabs.com): speech synthesis per character, transcription per second of audio, Vyas per input and output token. Free service credits are used before the wallet balance.",
+    "Fill in stt/llm prices from your Sonex dashboard if you want cost estimates for them."
+  ],
+  "currency": "USD",
+  "tts": {
+    "unit": "character",
+    "price_per_unit": 0.00003125,
+    "source": "Sonex Labs pricing: $0.03125 per 1,000 characters (recorded during the Pāṇini integration, docs/panini-tts.md)"
+  },
+  "stt": {
+    "unit": "second",
+    "price_per_unit": null,
+    "source": "Billed per second of audio (API reference); no price published there"
+  },
+  "llm": {
+    "unit": "token",
+    "price_per_input_token": null,
+    "price_per_output_token": null,
+    "source": "Billed per input and output token (API reference); no price published there"
+  }
+}

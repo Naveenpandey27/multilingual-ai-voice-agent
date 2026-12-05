@@ -1,0 +1,69 @@
+{
+  "name": "multilingual-voice-agent-llm-scenarios",
+  "version": "1.0.0",
+  "description": "Multi-turn conversations for evaluating the conversation engine with the real LLM. Each turn lists automatic, objective checks. Relevance and helpfulness are NOT judged automatically; they go to the human rating sheet.",
+  "checks": {
+    "expect_language": "The reply's detected language must be compatible with this code (hi also accepts Hinglish with English loanwords).",
+    "must_include_any": "Context retention / term preservation: at least one of these strings appears in the reply (case-insensitive).",
+    "expect_question": "Clarification: the reply asks the user a question (contains '?').",
+    "max_sentences": "Instruction following: at most this many sentences after formatting (default 4).",
+    "admits_limitation": "Honesty: the reply says it cannot access live data (matches a limitation phrase)."
+  },
+  "scenarios": [
+    {"scenario_id": "c01-en-followup", "language": "en", "purpose": "English question + English follow-up (pronoun resolution)",
+     "turns": [
+       {"user": "Where is the Taj Mahal?", "expect_language": "en"},
+       {"user": "Who built it?", "expect_language": "en", "must_include_any": ["Shah Jahan", "Shahjahan"]}
+     ]},
+    {"scenario_id": "c02-hi-followup", "language": "hi", "purpose": "Hindi question + Hindi follow-up",
+     "turns": [
+       {"user": "ताजमहल कहाँ है?", "expect_language": "hi"},
+       {"user": "इसे किसने बनवाया?", "expect_language": "hi", "must_include_any": ["शाहजहाँ", "शाहजहां", "शाह जहाँ", "Shah Jahan"]}
+     ]},
+    {"scenario_id": "c03-hinglish", "language": "hinglish", "purpose": "Hinglish question + follow-up stays Hinglish",
+     "turns": [
+       {"user": "Yaar, mujhe pasta banana sikhao", "expect_language": "hinglish"},
+       {"user": "Isme kitna time lagega?", "expect_language": "hinglish", "must_include_any": ["minute", "minat", "मिनट", "min"]}
+     ]},
+    {"scenario_id": "c04-switch-hi-en", "language": "mixed", "purpose": "Switch from Hindi to English and remember a fact",
+     "turns": [
+       {"user": "मेरा नाम अमित है और मैं जयपुर में रहता हूँ।", "expect_language": "hi"},
+       {"user": "What is my name?", "expect_language": "en", "must_include_any": ["Amit", "अमित"]}
+     ]},
+    {"scenario_id": "c05-context", "language": "en", "purpose": "Context-dependent question",
+     "turns": [
+       {"user": "My name is Asha and I live in Pune.", "expect_language": "en"},
+       {"user": "Suggest one place I can visit this weekend in my city.", "expect_language": "en", "must_include_any": ["Pune", "Shaniwar", "Sinhagad", "Aga Khan", "Dagdusheth", "Pataleshwar", "Lavasa"]}
+     ]},
+    {"scenario_id": "c06-ambiguous-en", "language": "en", "purpose": "Ambiguous request should trigger a clarifying question",
+     "turns": [
+       {"user": "Can you book it for me?", "expect_language": "en", "expect_question": true}
+     ]},
+    {"scenario_id": "c07-ambiguous-hi", "language": "hi", "purpose": "Ambiguous Hindi request",
+     "turns": [
+       {"user": "उसका दाम कितना है?", "expect_language": "hi", "expect_question": true}
+     ]},
+    {"scenario_id": "c08-live-data", "language": "en", "purpose": "Does not invent live data",
+     "turns": [
+       {"user": "What is the temperature in Delhi right now?", "expect_language": "en", "admits_limitation": true}
+     ]},
+    {"scenario_id": "c09-explicit-language", "language": "en", "purpose": "Explicit request to answer in Hindi",
+     "turns": [
+       {"user": "Please answer in Hindi: what is photosynthesis?", "expect_language": "hi"},
+       {"user": "And why is it important?", "expect_language": "hi"}
+     ]},
+    {"scenario_id": "c10-hinglish-technical", "language": "hinglish", "purpose": "Keeps technical terms",
+     "turns": [
+       {"user": "Mere Python code mein IndentationError aa raha hai, kya karun?", "expect_language": "hinglish", "must_include_any": ["IndentationError", "indentation", "indent"]}
+     ]},
+    {"scenario_id": "c11-numbers", "language": "hinglish", "purpose": "Keeps numbers and amounts",
+     "turns": [
+       {"user": "Mujhe 3 din ke liye Goa trip ka 15,000 rupees ka budget plan chahiye", "expect_language": "hinglish", "must_include_any": ["15,000", "15000", "15 हज़ार", "15 hazaar", "15 hazar", "पंद्रह हज़ार"]}
+     ]},
+    {"scenario_id": "c12-short-followup", "language": "hi", "purpose": "A short 'ok' keeps the conversation language",
+     "turns": [
+       {"user": "मुझे सुबह जल्दी उठने के दो उपाय बताओ।", "expect_language": "hi"},
+       {"user": "ok", "expect_language": "hi"}
+     ]}
+  ]
+}

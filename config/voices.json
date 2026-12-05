@@ -1,0 +1,22 @@
+{
+  "_doc": [
+    "Voice configuration for Sonex Panini TTS, kept out of the code on purpose.",
+    "A Panini voice is one speaker: it can read any supported language, but the accent is the speaker's native language.",
+    "IDs come from GET /api/v1/tts/voices (Sonex GET /v1/voices). Verified against the live catalogue on 2026-12-04.",
+    "supported_languages: the text languages this assistant will speak (hi, en, hinglish).",
+    "default_voices: voice per text language when the caller does not choose one.",
+    "native_voice_languages: voice 'language' values that sound native for each text language; other voices still work but get an accent note."
+  ],
+  "supported_languages": ["hi", "en", "hinglish"],
+  "default_voices": {
+    "hi": "lkwlapu6ab",
+    "en": "9b8fsavyez",
+    "hinglish": "p938jm67mr"
+  },
+  "fallback_voice": "9b8fsavyez",
+  "native_voice_languages": {
+    "hi": ["Hindi", "Hinglish"],
+    "en": ["English"],
+    "hinglish": ["Hinglish", "Hindi"]
+  }
+}

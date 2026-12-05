@@ -1,0 +1,37 @@
+{
+  "description": "Valmiki STT test cases. 'text' is both the TTS input for synthetic clips and the reference transcript. 'voice' picks a Panini voice by language (hindi | english).",
+  "cases": [
+    {"id": "english_01", "category": "english", "expected_language": "en", "voice": "english",
+     "text": "Can you remind me to call the bank tomorrow at ten in the morning?"},
+    {"id": "english_02", "category": "english", "expected_language": "en", "voice": "english",
+     "text": "The weather in Bangalore has been pleasant this week, with light rain in the evenings."},
+
+    {"id": "hindi_01", "category": "hindi", "expected_language": "hi", "voice": "hindi",
+     "text": "कल सुबह दस बजे मुझे बैंक को फ़ोन करने की याद दिलाना।"},
+    {"id": "hindi_02", "category": "hindi", "expected_language": "hi", "voice": "hindi",
+     "text": "आज दिल्ली में मौसम बहुत अच्छा है, शाम को हल्की बारिश हो सकती है।"},
+
+    {"id": "hinglish_01", "category": "hinglish", "expected_language": "hinglish", "voice": "hindi",
+     "text": "Yaar, kal meeting kitne baje hai? Mujhe yaad nahi aa raha."},
+    {"id": "hinglish_02", "category": "hinglish", "expected_language": "hinglish", "voice": "hindi",
+     "text": "Aaj ka plan kya hai? Chalo shaam ko coffee peene chalte hain."},
+
+    {"id": "codeswitch_01", "category": "code_switching", "expected_language": "hinglish", "voice": "hindi",
+     "text": "मुझे next week की flight book करनी है, preferably Monday morning।"},
+    {"id": "codeswitch_02", "category": "code_switching", "expected_language": "hinglish", "voice": "hindi",
+     "text": "Project का deadline Friday है, लेकिन client ने कुछ changes माँगे हैं।"},
+
+    {"id": "short_en", "category": "short", "expected_language": "en", "voice": "english", "text": "Yes, please."},
+    {"id": "short_hi", "category": "short", "expected_language": "hi", "voice": "hindi", "text": "हाँ, ठीक है।"},
+
+    {"id": "long_en", "category": "long", "expected_language": "en", "voice": "english",
+     "text": "Good morning everyone. Before we begin today's review, I want to quickly go over the plan for the next quarter. Our first priority is to improve the onboarding experience for new customers, because many of them told us that the setup process takes too long. Our second priority is reliability. Last month we had two short outages, and we need better monitoring so that we can detect problems before our users notice them. Finally, we will hire three more engineers for the platform team. If you know someone who would be a good fit, please share their profile with the hiring manager by the end of this week. Thank you, and let's get started."},
+    {"id": "long_hi", "category": "long", "expected_language": "hi", "voice": "hindi",
+     "text": "नमस्ते दोस्तों। आज मैं आपको अपने गाँव की एक छोटी सी कहानी सुनाना चाहता हूँ। हमारे गाँव में एक पुराना पीपल का पेड़ था, जिसके नीचे हर शाम बच्चे खेलने आते थे। बुज़ुर्ग लोग वहाँ बैठकर दिन भर की बातें करते थे और खेती के बारे में सलाह देते थे। बारिश के मौसम में पूरा गाँव हरा भरा हो जाता था और खेतों में धान की फसल लहराने लगती थी। आज भी जब मैं शहर की भीड़ से थक जाता हूँ, तो उस पेड़ की छाँव और गाँव की शांति को याद करता हूँ।"}
+  ],
+  "variants": {
+    "noisy": {"cases": ["english_01", "hindi_01", "hinglish_01", "codeswitch_01"], "snr_db": [15, 5]},
+    "speed": {"cases": ["english_02", "hindi_02"], "speeds": [0.75, 1.5]},
+    "accent": {"cases": ["english_01"], "max_voices": 4}
+  }
+}
